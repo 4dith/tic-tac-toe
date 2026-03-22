@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://omppg1xbl4dk"]
+
+[sub_resource type="Animation" id="Animation_lti8b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ouk20"]
+resource_name = "title_anim"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.01, 1.01)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mae5d"]
+_data = {
+&"RESET": SubResource("Animation_lti8b"),
+&"title_anim": SubResource("Animation_ouk20")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lti8b"]
+bg_color = Color(0.30588236, 0.5529412, 0.6117647, 0.15686275)
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92941177, 0.96862745, 0.7411765, 0.15686275)
+
+[node name="Menu" type="Node2D" unique_id=1385312209]
+
+[node name="Label" type="Label" parent="." unique_id=828789421]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 304.0
+offset_top = 224.0
+offset_right = 859.0
+offset_bottom = 356.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(277.5, 66)
+theme_override_colors/font_color = Color(0.52156866, 0.78039217, 0.6039216, 1)
+theme_override_colors/font_shadow_color = Color(0.92941177, 0.96862745, 0.7411765, 1)
+theme_override_font_sizes/font_size = 96
+text = "TIC TAC TOE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Label" unique_id=1857734527]
+libraries/ = SubResource("AnimationLibrary_mae5d")
+autoplay = &"title_anim"
+
+[node name="Play" type="Button" parent="." unique_id=1564966404]
+offset_left = 528.0
+offset_top = 376.0
+offset_right = 623.0
+offset_bottom = 429.0
+theme_override_colors/font_color = Color(0.86830056, 0.93016297, 0.48731327, 1)
+theme_override_colors/font_focus_color = Color(0.9647059, 0.98039216, 0.88235295, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.9647059, 0.98039216, 0.88235295, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_lti8b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lti8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lti8b")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_lti8b")
+text = " PLAY "

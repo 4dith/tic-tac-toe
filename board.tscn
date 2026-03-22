@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dypwp6ugej0wl"]
+
+[ext_resource type="Script" uid="uid://xddxjma7mjdh" path="res://board.gd" id="1_p0ybc"]
+
+[node name="Board" type="Polygon2D" unique_id=1267850238]
+color = Color(0.52156866, 0.78039217, 0.6039216, 1)
+polygon = PackedVector2Array(0, 0, 384, 0, 384, 384, 0, 384)
+uv = PackedVector2Array(-232.08801, -17.765015, -79.84802, -19.525017, -78.08801, 61.43499, -231.20801, 60.554985)
+script = ExtResource("1_p0ybc")
+
+[node name="Line" type="Line2D" parent="." unique_id=469662749]
+points = PackedVector2Array(0, 0, 384, 0)
+default_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
+[node name="Line7" type="Line2D" parent="." unique_id=964449724]
+position = Vector2(0, 128)
+points = PackedVector2Array(0, 0, 384, 0)
+default_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
+[node name="Line8" type="Line2D" parent="." unique_id=1139052753]
+position = Vector2(0, 256)
+points = PackedVector2Array(0, 0, 384, 0)
+default_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
+[node name="Line2" type="Line2D" parent="." unique_id=1510700669]
+position = Vector2(0, 384)
+points = PackedVector2Array(0, 0, 384, 0)
+default_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
+[node name="Line3" type="Line2D" parent="." unique_id=1937666157]
+points = PackedVector2Array(0, -5, 0, 389)
+default_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
+[node name="Line5" type="Line2D" parent="." unique_id=335645894]
+position = Vector2(128, 0)
+points = PackedVector2Array(0, -5, 0, 389)
+default_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
+[node name="Line6" type="Line2D" parent="." unique_id=1682058061]
+position = Vector2(256, 0)
+points = PackedVector2Array(0, -5, 0, 389)
+default_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
+[node name="Line4" type="Line2D" parent="." unique_id=1931478246]
+position = Vector2(384, 0)
+points = PackedVector2Array(0, -5, 0, 389)
+default_color = Color(0.30588236, 0.5529412, 0.6117647, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=765436762]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cndvjbbvmwq1n"]
+
+[ext_resource type="Script" uid="uid://drbwdqv4n4v0m" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="AudioStream" uid="uid://pti5tqcqb8la" path="res://happy_adveture.mp3" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://dypwp6ugej0wl" path="res://board.tscn" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://omppg1xbl4dk" path="res://menu.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://cktw06njoo4tl" path="res://endscreen.tscn" id="5_7jktm"]
+
+[node name="Game" type="Node2D" unique_id=1948338476]
+script = ExtResource("1_80nbo")
+
+[node name="Board" parent="." unique_id=1267850238 instance=ExtResource("2_fc0e3")]
+visible = false
+position = Vector2(384, 128)
+
+[node name="Background" type="AudioStreamPlayer" parent="." unique_id=1674015077]
+stream = ExtResource("2_e2o6t")
+autoplay = true
+parameters/looping = false
+
+[node name="Menu" parent="." unique_id=1385312209 instance=ExtResource("3_feb5d")]
+
+[node name="EndScreen" parent="." unique_id=1473070203 instance=ExtResource("5_7jktm")]
+visible = false
+
+[connection signal="pressed" from="Menu/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="EndScreen/PlayAgain" to="." method="_on_play_again_pressed"]
+
+[editable path="Menu"]
+[editable path="EndScreen"]
